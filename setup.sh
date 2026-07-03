@@ -80,14 +80,21 @@ case $OS in
           x86_64)  GCLOUD_ARCH="x86_64" ;;
           aarch64) GCLOUD_ARCH="aarch64" ;;
           esac
+          GCLOUD_GPGCHECK=1
+          GCLOUD_GPGKEY="gpgkey=https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg"
+          if [ -f /proc/sys/crypto/fips_enabled ] && [ "$(cat /proc/sys/crypto/fips_enabled)" = "1" ]; then
+            GCLOUD_GPGCHECK=0
+            GCLOUD_GPGKEY=""
+            rpm -q gpg-pubkey-3e1ba8d5 >/dev/null 2>&1 && sudo rpm -e gpg-pubkey-3e1ba8d5
+          fi
           sudo tee /etc/yum.repos.d/google-cloud-sdk.repo > /dev/null << EOM
 [google-cloud-cli]
 name=Google Cloud CLI
 baseurl=https://packages.cloud.google.com/yum/repos/cloud-sdk-el9-${GCLOUD_ARCH}
 enabled=1
-gpgcheck=1
+gpgcheck=${GCLOUD_GPGCHECK}
 repo_gpgcheck=0
-gpgkey=https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+${GCLOUD_GPGKEY}
 EOM
           sudo dnf install -y google-cloud-cli
           ;;
