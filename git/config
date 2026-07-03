@@ -21,5 +21,8 @@ defaultBranch = main
 [pull]
 ff = only
 
+[core]
+excludesfile = ~/.config/git/ignore
+
 [color]
 ui = auto

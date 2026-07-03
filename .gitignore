@@ -8,4 +8,8 @@
 
 # and the following files
 !.gitignore
+!setup.sh
 !starship.toml
+
+# Machine-local bashrc overrides
+dotfiles/.bashrc.d/99_local

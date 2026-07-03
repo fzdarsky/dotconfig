@@ -1,5 +1,7 @@
 # Setup auto-completions
 
+[[ -r "/opt/homebrew/etc/profile.d/bash_completion.sh" ]] && . "/opt/homebrew/etc/profile.d/bash_completion.sh"
+
 if command -v kubectl >/dev/null 2>&1; then
   source <(kubectl completion bash)
 fi
