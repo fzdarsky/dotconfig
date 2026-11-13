@@ -1,0 +1,101 @@
+# Sandboxed OpenCode setup
+if command -v nono >/dev/null 2>&1; then
+
+  # Function to find a free port between 4097 and 4197
+  _soc_find_port() {
+    for port in {4097..4197}; do
+      if ! lsof -i :$port >/dev/null 2>&1; then
+        echo $port
+        return 0
+      fi
+    done
+    return 1
+  }
+
+  # 1. Start a detached background server for the current project
+  soc-serve() {
+    local port
+    port=$(_soc_find_port)
+    if [ -z "$port" ]; then
+      echo "Error: No free ports available between 4097 and 4197."
+      return 1
+    fi
+
+    echo "Starting sandboxed OpenCode server on port $port..."
+    
+    # We save the assigned port into a local .opencode-port file in the project
+    echo "$port" > .opencode-port
+    
+    # Add the port file to gitignore if it's not already there
+    if [ -f .gitignore ] && ! grep -q "^.opencode-port$" .gitignore; then
+      echo ".opencode-port" >> .gitignore
+    fi
+
+    # Pass the shared password so clients don't need a random one each time
+    export OPENCODE_PASSWORD="$(jq -r .password ~/.config/opencode/service.json 2>/dev/null)"
+    
+    nono run --profile sopencode --detach --allow-cwd --allow-file /dev/tty --allow-file /dev/null --read-file /dev/urandom -- opencode serve --port "$port"
+    
+    echo "Server started! Use 'soc' to connect from the terminal."
+    echo "For VSCode, set the OpenCode Server URL to: http://127.0.0.1:$port"
+  }
+
+  # 2. Connect the TUI to the current project's server
+  soc() {
+    if [ ! -f .opencode-port ]; then
+      echo "Error: .opencode-port file not found. Did you run 'soc-serve' in this directory?"
+      return 1
+    fi
+    
+    local port
+    port=$(cat .opencode-port)
+    export OPENCODE_PASSWORD="$(jq -r .password ~/.config/opencode/service.json 2>/dev/null)"
+    opencode --server "http://127.0.0.1:$port" "$@"
+  }
+  
+  # 4. Unsandboxed Server Start
+  soc-serve-unsafe() {
+    local port
+    port=$(_soc_find_port)
+    if [ -z "$port" ]; then
+      echo "Error: No free ports available between 4097 and 4197."
+      return 1
+    fi
+
+    echo "Starting UNSANDBOXED OpenCode server on port $port..."
+    
+    echo "$port" > .opencode-port
+    if [ -f .gitignore ] && ! grep -q "^.opencode-port$" .gitignore; then
+      echo ".opencode-port" >> .gitignore
+    fi
+
+    export OPENCODE_PASSWORD="$(jq -r .password ~/.config/opencode/service.json 2>/dev/null)"
+    
+    # Run fully un-sandboxed in the background using bash job control
+    opencode serve --port "$port" > .opencode-server.log 2>&1 &
+    
+    if [ -f .gitignore ] && ! grep -q "^.opencode-server.log$" .gitignore; then
+      echo ".opencode-server.log" >> .gitignore
+    fi
+
+    echo "Server started in background (PID $!). Use 'soc' to connect from the terminal."
+    echo "For VSCode, set the OpenCode Server URL to: http://127.0.0.1:$port"
+  }
+  # 3. For a quick one-off sandboxed run without the background server
+  alias occ='nono run --profile sopencode --allow-cwd --allow-file /dev/tty --allow-file /dev/null --read-file /dev/urandom -- opencode --standalone'
+fi
+  # 5. Get a pairing link to easily connect the VSCode plugin
+  soc-pair() {
+    if [ ! -f .opencode-port ]; then
+      echo "Error: .opencode-port file not found. Did you run 'soc-serve' in this directory?"
+      return 1
+    fi
+    local port
+    port=$(cat .opencode-port)
+    # The plugin handles pairing links: opencode://connect?url=http://127.0.0.1:$port
+    echo ""
+    echo "To connect your VSCode plugin, click or copy the following link:"
+    echo ""
+    echo "opencode://connect?url=http://127.0.0.1:$port"
+    echo ""
+  }

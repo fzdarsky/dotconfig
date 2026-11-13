@@ -69,6 +69,7 @@ case $OS in
           ;;
   Darwin) brew install \
               gh \
+              opencode \
               shellcheck \
               uv
           ;;
@@ -109,28 +110,10 @@ EOM
           ;;
 esac
 
-# Install Node.js and Claude Code
-case $OS in
-  Linux)  case $RHEL_MAJOR in
-          9)  sudo dnf module -y reset nodejs
-              sudo dnf module -y enable nodejs:22
-              sudo dnf module install -y nodejs:22/common npm
-              ;;
-          10) sudo dnf install -y nodejs-npm
-              ;;
-          esac
-          ;;
-  Darwin) brew install node
-          ;;
-esac
-mkdir -p "$HOME/.npm-global"
-npm config set prefix "$HOME/.npm-global"
-npm install -g @anthropic-ai/claude-code
-
 # Install nono sandbox (macOS only)
 if [ "$OS" = "Darwin" ]; then
   brew install nono
-  nono pull always-further/claude
+  nono pull nolabs-ai/opencode
 fi
 
 # Create symlinks for dotfiles

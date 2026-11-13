@@ -2,14 +2,29 @@
 /*
 /*/
 
-# ... explicitly mentioned below
+# explicitly track these dirs and files
 !/dotfiles/
 !/git/
+!/nono/
+/nono/*
+!/nono/profiles/
+/nono/profiles/*
+!/nono/profiles/sopencode.json
+!/opencode/
+!/opencode/**
+/opencode/service.json
+/opencode/opencode.json
 
-# and the following files
 !.gitignore
+!.gitmodules
 !setup.sh
 !starship.toml
 
 # Machine-local bashrc overrides
 dotfiles/.bashrc.d/99_local
+.opencode-port
+
+# Managed locally by `nono` per machine (nono pull / update / remove)
+/opencode/.nono-opencode-pack-marker
+/opencode/plugins/nono*
+/opencode/skills/nono-sandbox

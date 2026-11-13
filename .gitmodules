@@ -1,0 +1,12 @@
+[submodule "opencode/skills/red-hat-quick-deck"]
+	path = opencode/skills/red-hat-quick-deck
+	url = https://github.com/toddward/red-hat-quick-deck.git
+[submodule "opencode/skills/stop-slop"]
+	path = opencode/skills/stop-slop
+	url = https://github.com/hardikpandya/stop-slop.git
+[submodule "opencode/opencode/skill-collections/openspec"]
+	path = opencode/opencode/skill-collections/openspec
+	url = https://github.com/Fission-AI/OpenSpec.git
+[submodule "opencode/skill-collections/openspec"]
+	path = opencode/skill-collections/openspec
+	url = https://github.com/Fission-AI/OpenSpec.git
