@@ -10,3 +10,6 @@
 [submodule "opencode/skill-collections/openspec"]
 	path = opencode/skill-collections/openspec
 	url = https://github.com/Fission-AI/OpenSpec.git
+[submodule "opencode/skill-collections/mattpocock"]
+	path = opencode/skill-collections/mattpocock
+	url = https://github.com/mattpocock/skills.git
