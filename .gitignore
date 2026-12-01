@@ -28,3 +28,4 @@ dotfiles/.bashrc.d/99_local
 /opencode/.nono-opencode-pack-marker
 /opencode/plugins/nono*
 /opencode/skills/nono-sandbox
+.opencode-server.log
