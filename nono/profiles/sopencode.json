@@ -122,6 +122,7 @@
   },
   "filesystem": {
     "allow": [
+      "$HOME/.opencode/plan",
       "$HOME/.npm",
       "$HOME/.local/share/containers",
       "$HOME/.config/containers",
@@ -154,7 +155,8 @@
       "$HOME/.config/iterm2"
     ],
     "read_file": [
-      "$HOME/.ssh/known_hosts"
+      "$HOME/.ssh/known_hosts",
+      "$HOME/Library/Application Support/orca/orca-runtime.json"
     ],
     "write": [
       "$HOME/.local/bin",
